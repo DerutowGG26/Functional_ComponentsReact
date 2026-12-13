@@ -47,3 +47,11 @@
 - **Decision & justification:** Chose integration testing as the primary approach because I want to verify that SearchBar and App work correctly together, including passing search data through props.
 - **Concepts explained:** Integration testing, unit testing, user-visible behavior.
 - **TODO:** Implement SearchBar and App behavior tests.
+
+## 2026-12-13 — SearchBar behavior tests
+
+- **Did:** Added React Testing Library tests for metric and imperial units, city name trimming and empty form validation.
+- **Options considered:** Focused component tests and integration tests.
+- **Decision & justification:** Chose integration testing as the primary strategy, complemented by focused component tests to cover individual behaviors and edge cases.
+- **Concepts explained:** Vitest, React Testing Library, userEvent, mock functions, DOM assertions.
+- **TODO:** Add App integration tests and continue testing the reducer and custom hook.
