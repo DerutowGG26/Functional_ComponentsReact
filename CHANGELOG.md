@@ -15,3 +15,35 @@
 - **Decision & justification:** Chose technical folder separation to avoid excessive nesting. Chose App as the central controller because shared state can be managed in one place and passed to child components through props.
 - **Concepts explained:** Component architecture, props, lifting state up, separation of concerns.
 - **TODO:** Define TypeScript data models and state ownership for individual components.
+
+## 2026-12-13 — Search form state ownership
+
+- **Did:** Decided where the search form state should live.
+- **Options considered:** Local state inside SearchBar vs state lifted to App.tsx.
+- **Decision & justification:** Chose local state inside SearchBar because city input and units belong to the search form. This keeps the form logic organized instead of putting every input detail into App.tsx. Submitted values will be passed to App through one callback prop.
+- **Concepts explained:** Controlled inputs, local state, callback props, lifting state up.
+- **TODO:** Implement SearchBar with useState and a submit handler.
+
+## 2026-12-13 — SearchBar callback structure
+
+- **Did:** Decided how SearchBar will pass search data to App.
+- **Options considered:** Passing one object containing city and units vs passing two separate arguments.
+- **Decision & justification:** Chose one object `{ city, units }` because named properties make the data easier to understand and reduce confusion when passing multiple values.
+- **Concepts explained:** Callback props, object arguments, component communication.
+- **TODO:** Define SearchBar props and implement the component.
+
+## 2026-12-13 — Search form validation
+
+- **Did:** Chose the validation approach for the city search form.
+- **Options considered:** Native HTML required validation vs custom React validation.
+- **Decision & justification:** Chose HTML required because it is simpler to understand and provides built-in browser validation without additional state management.
+- **Concepts explained:** HTML forms, required attribute, form submission, preventDefault.
+- **TODO:** Implement form submission and callback to App.
+
+## 2026-12-13 — Testing strategy
+
+- **Did:** Selected the initial testing strategy.
+- **Options considered:** Individual component tests vs integration tests.
+- **Decision & justification:** Chose integration testing as the primary approach because I want to verify that SearchBar and App work correctly together, including passing search data through props.
+- **Concepts explained:** Integration testing, unit testing, user-visible behavior.
+- **TODO:** Implement SearchBar and App behavior tests.
