@@ -1,16 +1,18 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
 import SearchBar from './components/SearchBar/SearchBar';
-import { useState } from 'react';
-import type { Units } from './types/weather';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { locationsReducer } from './reducers/locationsReducer';
+import { useEffect, useReducer, useState } from 'react';
+import type { SavedLocation, Units } from './types/weather';
 
 export function App() {
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    'saved-locations',
+    [],
+  );
+  const [locations] = useReducer(locationsReducer, storedLocations);
+  useEffect(() => {
+    setStoredLocations(locations);
+  }, [locations, setStoredLocations]);
   const [searchRequest, setSearchRequest] = useState<{
     city: string;
     units: Units;
@@ -22,6 +24,21 @@ export function App() {
     <main>
       <h1>Weather Dashboard — start here</h1>
       <SearchBar onSearch={handleSearch} />
+      <section aria-labelledby="saved-locations-heading">
+        <h2 id="saved-locations-heading">Saved locations</h2>
+
+        {locations.length === 0 ? (
+          <p>No saved locations yet.</p>
+        ) : (
+          <ul>
+            {locations.map((location) => (
+              <li key={location.id}>
+                {location.name} — {location.status}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       {searchRequest && (
         <p>
           Last search: {searchRequest.city} ({searchRequest.units})

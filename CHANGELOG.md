@@ -127,3 +127,11 @@
 - **Decision & justification:** Chose a generic hook with a state-like API because it is simpler and easier to understand.
 - **Concepts explained:** Custom hooks, TypeScript generics, lazy initialization, useEffect, JSON serialization.
 - **TODO:** Integrate LocalStorage persistence with the saved locations reducer.
+
+## 2026-12-14 — Reducer and LocalStorage integration
+
+- **Did:** Chose the integration approach for useReducer and useLocalStorage.
+- **Options considered:** Keep the existing state-like hook and synchronize it with the reducer, or redesign the hook to integrate directly with useReducer.
+- **Decision & justification:** Chose the existing hook API because I do not want to rewrite an already implemented and tested hook.
+- **Concepts explained:** State synchronization, reducer initialization, useEffect.
+- **TODO:** Connect saved locations state to App.
