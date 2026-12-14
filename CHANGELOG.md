@@ -103,3 +103,27 @@
 - **Decision & justification:** Used explicit actions to make state transitions easier to understand and test.
 - **Concepts explained:** Reducers, discriminated unions, immutable updates, array map and filter.
 - **TODO:** Integrate reducer into App and implement useLocalStorage.
+
+## 2026-12-14 — Generic useLocalStorage hook
+
+- **Did:** Chose a generic custom hook for LocalStorage persistence.
+- **Options considered:** A generic hook vs a hook specialized for saved locations.
+- **Decision & justification:** Chose a generic hook because I think reusable hooks are simpler and suitable for this task.
+- **Concepts explained:** Custom hooks, TypeScript generics, LocalStorage.
+- **TODO:** Define hook API and implement persistence.
+
+## 2026-12-14 — useLocalStorage API design
+
+- **Did:** Selected the API for the generic useLocalStorage hook.
+- **Options considered:** A state-like hook returning value and setter vs a reducer-integrated hook.
+- **Decision & justification:** Chose option A because it is simpler and easier to understand.
+- **Concepts explained:** Custom hooks, generics, state setters, LocalStorage.
+- **TODO:** Implement and test generic LocalStorage persistence.
+
+## 2026-12-14 — useLocalStorage implementation and tests
+
+- **Did:** Implemented a generic useLocalStorage hook and four tests for initial values, reading, updating and invalid JSON.
+- **Options considered:** Generic hook vs specialized hook; state-like API vs reducer-integrated API.
+- **Decision & justification:** Chose a generic hook with a state-like API because it is simpler and easier to understand.
+- **Concepts explained:** Custom hooks, TypeScript generics, lazy initialization, useEffect, JSON serialization.
+- **TODO:** Integrate LocalStorage persistence with the saved locations reducer.
