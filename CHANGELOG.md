@@ -135,3 +135,51 @@
 - **Decision & justification:** Chose the existing hook API because I do not want to rewrite an already implemented and tested hook.
 - **Concepts explained:** State synchronization, reducer initialization, useEffect.
 - **TODO:** Connect saved locations state to App.
+
+## 2026-12-14 — Saved locations integration completed
+
+- **Did:** Connected useReducer and useLocalStorage in App.tsx.
+- **Options considered:** State-like LocalStorage hook synchronization vs reducer-integrated persistence.
+- **Decision & justification:** Kept the existing tested hook and synchronized it with reducer state.
+- **Concepts explained:** State initialization, useReducer, useEffect, LocalStorage synchronization.
+- **TODO:** Implement city search and weather fetching.
+
+## 2026-12-14 — Fetch request cancellation
+
+- **Did:** Selected the request cancellation strategy.
+- **Options considered:** AbortController vs ignoring stale responses.
+- **Decision & justification:** Chose AbortController because unnecessary requests should be cancelled instead of continuing to execute.
+- **Concepts explained:** AbortController, AbortSignal, effect cleanup.
+- **TODO:** Pass AbortSignal to weather service requests.
+
+## 2026-12-14 — Weather temperature units
+
+- **Did:** Selected the temperature conversion strategy.
+- **Options considered:** Request selected units from API vs always requesting Celsius and converting in the UI.
+- **Decision & justification:** Chose Celsius from API and local Fahrenheit conversion because the selected units should not affect API requests.
+- **Concepts explained:** Temperature conversion, data normalization.
+- **TODO:** Implement weather API service.
+
+## 2026-12-14 — Geocoding error handling
+
+- **Did:** Selected the error handling strategy for city search.
+- **Options considered:** Return null or throw an Error when a city is not found.
+- **Decision & justification:** Chose to throw an Error because an explicit error is clearer for the user and allows centralized error handling.
+- **Concepts explained:** JavaScript Error, throw, try/catch, Promise rejection.
+- **TODO:** Implement city search and weather fetching functions.
+
+## 2026-12-14 — Separate search results from saved locations
+
+- **Did:** Decided to keep the current weather search result separate from saved locations.
+- **Options considered:** A — automatically save every searched city; B — display the search result separately and let the user save it manually.
+- **Decision & justification:** Chose B because searching should not automatically clutter the saved locations list. Users should explicitly decide which cities to save.
+- **Concepts explained:** Separation of temporary UI state and persistent application state.
+- **TODO:** Integrate weather API with App, display current search result, implement manual saving.
+
+## 2026-12-14 — Complete weather search and saved locations
+
+- **Did:** Integrated Open-Meteo weather search, loading and error states, AbortController, temperature conversion, manual location saving, LocalStorage persistence, saved locations display and removal. Added App integration tests.
+- **Options considered:** Separate search results from saved locations or automatically save every search.
+- **Decision & justification:** Kept search results separate and implemented manual saving to avoid cluttering saved locations.
+- **Concepts explained:** React useEffect, useReducer, custom hooks, asynchronous requests, AbortController, LocalStorage and integration testing.
+- **TODO:** Implement individual weather refresh, Error Boundary, refactor long components and tests, resolve Oxlint warnings, deploy the application.
