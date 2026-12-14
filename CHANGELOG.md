@@ -63,3 +63,43 @@
 - **Decision & justification:** Kept integration testing as the primary strategy because it verifies that SearchBar and App work correctly together from user input to displayed result.
 - **Concepts explained:** Integration testing, userEvent, component communication, DOM assertions.
 - **TODO:** Define reducer state structure, actions and state transitions.
+
+## 2026-12-14 — Reducer state structure
+
+- **Did:** Chose the state structure for saved locations.
+- **Options considered:** A direct array of SavedLocation objects vs an object containing a locations array.
+- **Decision & justification:** Chose a direct array because this assignment requires straightforward collection operations, and a more complex structure is unnecessary.
+- **Concepts explained:** Reducer state shape, arrays, collection updates.
+- **TODO:** Define reducer actions and state transitions.
+
+## 2026-12-14 — Reducer action design
+
+- **Did:** Selected the reducer action structure for saved locations.
+- **Options considered:** Explicit actions for each event vs a universal UPDATE_LOCATION action.
+- **Decision & justification:** Chose explicit actions because they demonstrate individual state transitions and make the reducer easier to understand, explain and test.
+- **Concepts explained:** Reducer actions, state transitions, immutable updates, discriminated unions.
+- **TODO:** Define action payloads and implement reducer transitions.
+
+## 2026-12-14 — Reducer action payload structure
+
+- **Did:** Chose how data will be passed to reducer actions.
+- **Options considered:** Nested payload object vs direct properties inside action.
+- **Decision & justification:** Chose direct properties because they are easier to read and understand.
+- **Concepts explained:** Action objects, discriminated unions, TypeScript types.
+- **TODO:** Define action types and implement reducer transitions.
+
+## 2026-12-14 — Reducer fetch lifecycle behavior
+
+- **Did:** Defined how previous weather data and error messages behave during refetching.
+- **Options considered:** Clear or retain errors during new requests; preserve or remove cached weather after failed requests.
+- **Decision & justification:** Chose to clear outdated errors when fetching starts or succeeds, while preserving the previous weather data after a failed request because it remains useful as cached information.
+- **Concepts explained:** Cached data, error state, loading lifecycle, immutable updates.
+- **TODO:** Test all reducer transitions.
+
+## 2026-12-14 — Saved locations reducer implementation
+
+- **Did:** Implemented five reducer actions and seven tests covering collection updates, fetch lifecycle, cached weather and immutability.
+- **Options considered:** Individual reducer actions vs universal update action.
+- **Decision & justification:** Used explicit actions to make state transitions easier to understand and test.
+- **Concepts explained:** Reducers, discriminated unions, immutable updates, array map and filter.
+- **TODO:** Integrate reducer into App and implement useLocalStorage.
