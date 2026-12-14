@@ -55,3 +55,11 @@
 - **Decision & justification:** Chose integration testing as the primary strategy, complemented by focused component tests to cover individual behaviors and edge cases.
 - **Concepts explained:** Vitest, React Testing Library, userEvent, mock functions, DOM assertions.
 - **TODO:** Add App integration tests and continue testing the reducer and custom hook.
+
+## 2026-12-14 — App integration tests
+
+- **Did:** Added an integration test for searching a city with selected temperature units.
+- **Options considered:** Individual component tests vs integration testing of the complete user flow.
+- **Decision & justification:** Kept integration testing as the primary strategy because it verifies that SearchBar and App work correctly together from user input to displayed result.
+- **Concepts explained:** Integration testing, userEvent, component communication, DOM assertions.
+- **TODO:** Define reducer state structure, actions and state transitions.
