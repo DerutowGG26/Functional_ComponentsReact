@@ -208,3 +208,19 @@
 - **Concepts explained:** useEffect, useRef, Map, AbortController, Promise, async request lifecycle.
 - **TODO:** Implement Error Boundary, finish deployment and final documentation.
 - **Tests:** 29 tests passing.
+
+## 2026-12-15 — Error Boundary scope
+
+- **Did:** Selected the Dashboard area as the Error Boundary scope.
+- **Options considered:** A — protect the Dashboard; B — protect the entire application.
+- **Decision & justification:** Chose A because an error in the weather dashboard should not unnecessarily replace the entire application interface.
+- **Concepts explained:** React Error Boundary, class components, error handling, componentDidCatch.
+- **TODO:** Implement fallback UI, error logging and an error-trigger test.
+
+## 2026-12-15 — Error Boundary fallback behavior
+
+- **Did:** Selected a fallback screen with a Reload page button.
+- **Options considered:** A — Try again with boundary state reset; B — reload the page.
+- **Decision & justification:** Chose B because it is simpler to implement and provides a straightforward recovery mechanism.
+- **Concepts explained:** Error Boundary fallback UI, page reload, error recovery.
+- **TODO:** Implement class Error Boundary, error logging and error-trigger test.

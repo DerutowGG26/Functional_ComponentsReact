@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { App } from './App';
 import userEvent from '@testing-library/user-event';
 import { getCurrentWeather, searchCity } from './services/weatherService';
-import { beforeEach, vi } from 'vitest';
+import { afterEach, beforeEach, vi } from 'vitest';
 import type { SavedLocation } from './types/weather';
 
 vi.mock('./services/weatherService', () => ({
@@ -35,6 +35,9 @@ const savedLondon: SavedLocation = {
 beforeEach(() => {
   localStorage.clear();
   vi.resetAllMocks();
+});
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe('App', () => {
@@ -232,5 +235,22 @@ describe('App', () => {
     await waitFor(() => {
       expect(requestSignal?.aborted).toBe(true);
     });
+  });
+
+  test('shows Error Boundary fallback and logs the error', async () => {
+    const user = userEvent.setup();
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /trigger test error/iu }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong');
+
+    expect(screen.getByRole('button', { name: /reload page/iu })).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { name: /weather dashboard/iu })).toBeInTheDocument();
+
+    expect(errorLog).toHaveBeenCalledWith('Uncaught error:', expect.any(Error), expect.any(Object));
   });
 });

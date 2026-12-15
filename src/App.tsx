@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import SearchBar from './components/SearchBar/SearchBar';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { locationsReducer } from './reducers/locationsReducer';
@@ -11,6 +12,14 @@ function formatTemperature(tempC: number, units: Units): string {
   const symbol = units === 'imperial' ? '°F' : '°C';
 
   return `${temperature.toFixed(1)}${symbol}`;
+}
+
+function ErrorTrigger({ active }: { active: boolean }) {
+  if (active) {
+    throw new Error('Test error triggered');
+  }
+
+  return null;
 }
 
 export function App() {
@@ -90,6 +99,7 @@ export function App() {
   const [searchResult, setSearchResult] = useState<SavedLocation | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [triggerError, setTriggerError] = useState(false);
 
   const handleSearch = (data: { city: string; units: Units }) => {
     setSearchRequest(data);
@@ -165,68 +175,77 @@ export function App() {
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
-      <SearchBar onSearch={handleSearch} />
 
-      <section aria-labelledby="search-result-heading">
-        <h2 id="search-result-heading">Search result</h2>
+      <ErrorBoundary>
+        <SearchBar onSearch={handleSearch} />
 
-        {isSearching && <p>Loading weather...</p>}
+        <section aria-labelledby="search-result-heading">
+          <h2 id="search-result-heading">Search result</h2>
 
-        {searchError && <p role="alert">{searchError}</p>}
+          {isSearching && <p>Loading weather...</p>}
 
-        {!isSearching && !searchError && searchResult && searchResult.weather && (
-          <div>
-            <p>
-              {searchResult.name}: {displayTemp}
-            </p>
-            <button type="button" onClick={handleSaveLocation} disabled={isAlreadySaved}>
-              Save location
-            </button>
-          </div>
-        )}
-      </section>
+          {searchError && <p role="alert">{searchError}</p>}
 
-      <section aria-labelledby="saved-locations-heading">
-        <h2 id="saved-locations-heading">Saved locations</h2>
+          {!isSearching && !searchError && searchResult && searchResult.weather && (
+            <div>
+              <p>
+                {searchResult.name}: {displayTemp}
+              </p>
+              <button type="button" onClick={handleSaveLocation} disabled={isAlreadySaved}>
+                Save location
+              </button>
+            </div>
+          )}
+        </section>
 
-        {locations.length === 0 ? (
-          <p>No saved locations yet.</p>
-        ) : (
-          <ul>
-            {locations.map((location) => (
-              <li key={location.id}>
-                <h3>{location.name}</h3>
-                {location.weather && (
-                  <p>{formatTemperature(location.weather.tempC, location.units)}</p>
-                )}
-                <p>Status: {location.status}</p>
-                {location.status === 'loading' && <p>Loading...</p>}
-                {location.status === 'error' && location.error && (
-                  <p role="alert">{location.error}</p>
-                )}
-                <button
-                  type="button"
-                  onClick={() => dispatch({ type: 'FETCH_STARTED', id: location.id })}
-                  disabled={location.status === 'loading'}
-                >
-                  {location.status === 'loading' ? 'Refreshing...' : 'Refresh'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    dispatch({
-                      type: 'REMOVE_LOCATION',
-                      id: location.id,
-                    })
-                  }
-                >
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+        <section aria-labelledby="saved-locations-heading">
+          <h2 id="saved-locations-heading">Saved locations</h2>
+
+          {locations.length === 0 ? (
+            <p>No saved locations yet.</p>
+          ) : (
+            <ul>
+              {locations.map((location) => (
+                <li key={location.id}>
+                  <h3>{location.name}</h3>
+                  {location.weather && (
+                    <p>{formatTemperature(location.weather.tempC, location.units)}</p>
+                  )}
+                  <p>Status: {location.status}</p>
+                  {location.status === 'loading' && <p>Loading...</p>}
+                  {location.status === 'error' && location.error && (
+                    <p role="alert">{location.error}</p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => dispatch({ type: 'FETCH_STARTED', id: location.id })}
+                    disabled={location.status === 'loading'}
+                  >
+                    {location.status === 'loading' ? 'Refreshing...' : 'Refresh'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      dispatch({
+                        type: 'REMOVE_LOCATION',
+                        id: location.id,
+                      })
+                    }
+                  >
+                    Remove
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <button type="button" onClick={() => setTriggerError(true)}>
+          Trigger test error
+        </button>
+
+        <ErrorTrigger active={triggerError} />
+      </ErrorBoundary>
 
       {searchRequest && (
         <p>
