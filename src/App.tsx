@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import SearchBar from './components/SearchBar/SearchBar';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { locationsReducer } from './reducers/locationsReducer';
@@ -19,10 +19,69 @@ export function App() {
     [],
   );
   const [locations, dispatch] = useReducer(locationsReducer, storedLocations);
+  const controllersRef = useRef(new Map<string, AbortController>());
 
   useEffect(() => {
     setStoredLocations(locations);
   }, [locations, setStoredLocations]);
+
+  useEffect(() => {
+    const controllers = controllersRef.current;
+    const currentIds = new Set(locations.map((location) => location.id));
+
+    for (const [id, controller] of controllers) {
+      if (!currentIds.has(id)) {
+        controller.abort();
+        controllers.delete(id);
+      }
+    }
+
+    for (const location of locations) {
+      if (location.status !== 'loading' || controllers.has(location.id)) {
+        continue;
+      }
+
+      const controller = new AbortController();
+      controllers.set(location.id, controller);
+
+      void getCurrentWeather(location.latitude, location.longitude, controller.signal)
+        .then((weather) => {
+          if (controller.signal.aborted) return;
+
+          dispatch({
+            type: 'FETCH_SUCCEEDED',
+            id: location.id,
+            weather,
+          });
+        })
+        .catch((error: unknown) => {
+          if (controller.signal.aborted) return;
+
+          dispatch({
+            type: 'FETCH_FAILED',
+            id: location.id,
+            error: error instanceof Error ? error.message : 'Failed to fetch weather',
+          });
+        })
+        .finally(() => {
+          if (controllers.get(location.id) === controller) {
+            controllers.delete(location.id);
+          }
+        });
+    }
+  }, [locations]);
+
+  useEffect(() => {
+    const controllers = controllersRef.current;
+
+    return () => {
+      for (const controller of controllers.values()) {
+        controller.abort();
+      }
+
+      controllers.clear();
+    };
+  }, []);
 
   const [searchRequest, setSearchRequest] = useState<{
     city: string;
@@ -145,6 +204,13 @@ export function App() {
                 {location.status === 'error' && location.error && (
                   <p role="alert">{location.error}</p>
                 )}
+                <button
+                  type="button"
+                  onClick={() => dispatch({ type: 'FETCH_STARTED', id: location.id })}
+                  disabled={location.status === 'loading'}
+                >
+                  {location.status === 'loading' ? 'Refreshing...' : 'Refresh'}
+                </button>
                 <button
                   type="button"
                   onClick={() =>

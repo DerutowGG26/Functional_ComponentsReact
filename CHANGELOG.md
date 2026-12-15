@@ -183,3 +183,28 @@
 - **Decision & justification:** Kept search results separate and implemented manual saving to avoid cluttering saved locations.
 - **Concepts explained:** React useEffect, useReducer, custom hooks, asynchronous requests, AbortController, LocalStorage and integration testing.
 - **TODO:** Implement individual weather refresh, Error Boundary, refactor long components and tests, resolve Oxlint warnings, deploy the application.
+
+## 2026-12-15 — Per-location refresh orchestration
+
+- **Did:** Selected a centralized useEffect in App to manage weather refreshes for saved locations.
+- **Options considered:** A — one central effect in App; B — a separate effect in each saved-location component.
+- **Decision & justification:** Chose A because the application already manages saved locations centrally, and I want to avoid adding unnecessary components.
+- **Concepts explained:** Effect dependencies, reducer-driven state transitions, per-item fetch lifecycle.
+- **TODO:** Implement individual weather refresh with request cancellation and tests.
+
+## 2026-12-15 — Independent weather refresh requests
+
+- **Did:** Selected independent parallel weather requests for saved locations.
+- **Options considered:** A — independent requests tracked with useRef and Map; B — sequential requests with only one active request.
+- **Decision & justification:** Chose A because each location can refresh independently, requests can be tested separately, and cancelling one request does not interrupt others.
+- **Concepts explained:** useRef, Map, AbortController, request cancellation, asynchronous effects.
+- **TODO:** Implement independent refresh requests, cancellation and tests.
+
+## 2026-12-15 — Independent saved location refresh
+
+- **Did:** Implemented independent weather refresh for saved locations, request cancellation and error handling.
+- **Options considered:** Centralized useEffect with independent AbortControllers or separate components per location.
+- **Decision & justification:** Used centralized orchestration with useRef and Map to manage requests independently.
+- **Concepts explained:** useEffect, useRef, Map, AbortController, Promise, async request lifecycle.
+- **TODO:** Implement Error Boundary, finish deployment and final documentation.
+- **Tests:** 29 tests passing.
