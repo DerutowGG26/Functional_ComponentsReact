@@ -5,6 +5,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { locationsReducer } from './reducers/locationsReducer';
 import { getCurrentWeather, searchCity } from './services/weatherService';
 import type { SavedLocation, Units } from './types/weather';
+import './App.css';
 
 function formatTemperature(tempC: number, units: Units): string {
   const temperature = units === 'imperial' ? (tempC * 9) / 5 + 32 : tempC;
@@ -240,7 +241,7 @@ export function App() {
           )}
         </section>
 
-        <button type="button" onClick={() => setTriggerError(true)}>
+        <button className="test-error-button" type="button" onClick={() => setTriggerError(true)}>
           Trigger test error
         </button>
 
@@ -252,11 +253,6 @@ export function App() {
           Last search: {searchRequest.city} ({searchRequest.units})
         </p>
       )}
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
     </main>
   );
 }
