@@ -240,3 +240,11 @@
 - **Decision & justification:** Chose A to improve code organization, maintainability and testability.
 - **Concepts explained:** Custom hooks, component composition, separation of concerns.
 - **TODO:** Extract saved locations logic, weather search logic and UI components.
+
+## 2026-12-15 — GitHub Pages deployment
+
+- **Did:** Selected GitHub Pages for deploying the Weather Dashboard.
+- **Options considered:** GitHub Pages with GitHub Actions, Netlify, Vercel.
+- **Decision & justification:** [Напиши здесь своими словами, почему выбрал GitHub Pages.]
+- **Concepts explained:** Vite base path, GitHub Actions workflow, production build, GitHub Pages deployment.
+- **TODO:** Configure automatic deployment and verify the published application.
