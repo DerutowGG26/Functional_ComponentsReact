@@ -1,26 +1,29 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getCurrentWeather, searchCity } from './weatherService';
 
+// eslint-disable-next-line max-lines-per-function
 describe('weatherService', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
+  // eslint-disable-next-line max-lines-per-function
   describe('searchCity', () => {
     it('returns city coordinates and passes AbortSignal when city is found', async () => {
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({
-          results: [
-            {
-              id: 756135,
-              name: 'Warsaw',
-              latitude: 52.2297,
-              longitude: 21.0122,
-            },
-          ],
-        }),
+        json: () =>
+          Promise.resolve({
+            results: [
+              {
+                id: 756135,
+                name: 'Warsaw',
+                latitude: 52.2297,
+                longitude: 21.0122,
+              },
+            ],
+          }),
       });
       vi.stubGlobal('fetch', fetchMock);
 
@@ -45,7 +48,7 @@ describe('weatherService', () => {
     it('throws an Error when city is not found', async () => {
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({}),
+        json: () => Promise.resolve({}),
       });
       vi.stubGlobal('fetch', fetchMock);
 
@@ -73,13 +76,14 @@ describe('weatherService', () => {
 
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({
-          current: {
-            temperature_2m: 19.5,
-            weather_code: 2,
-            time: '2026-12-14T20:00',
-          },
-        }),
+        json: () =>
+          Promise.resolve({
+            current: {
+              temperature_2m: 19.5,
+              weather_code: 2,
+              time: '2026-12-14T20:00',
+            },
+          }),
       });
       vi.stubGlobal('fetch', fetchMock);
 

@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import type { SavedLocation } from '../types/weather';
 import { locationsReducer } from './locationsReducer';
 
@@ -19,7 +20,7 @@ const londonLocation: SavedLocation = {
   status: 'idle',
 };
 
-describe('locationsReducer', () => {
+describe('locationsReducer: add and remove', () => {
   it('adds a location on ADD_LOCATION', () => {
     const initialState: SavedLocation[] = [];
 
@@ -41,8 +42,10 @@ describe('locationsReducer', () => {
 
     expect(nextState).toEqual([]);
   });
+});
 
-  it('sets status to loading, clears error, and keeps weather on FETCH_STARTED', () => {
+describe('locationsReducer: FETCH_STARTED', () => {
+  it('sets status to loading, clears error, and keeps weather', () => {
     const initialState: SavedLocation[] = [
       {
         ...warsawLocation,
@@ -65,8 +68,10 @@ describe('locationsReducer', () => {
     expect(nextState[0].error).toBeUndefined();
     expect(nextState[0].weather).toEqual(initialState[0].weather);
   });
+});
 
-  it('saves weather, sets status to success, and clears error on FETCH_SUCCEEDED', () => {
+describe('locationsReducer: FETCH_SUCCEEDED', () => {
+  it('saves weather, sets success status, and clears error', () => {
     const initialState: SavedLocation[] = [
       {
         ...warsawLocation,
@@ -74,6 +79,7 @@ describe('locationsReducer', () => {
         error: 'Previous error',
       },
     ];
+
     const newWeather = {
       tempC: 22,
       code: 0,
@@ -90,8 +96,10 @@ describe('locationsReducer', () => {
     expect(nextState[0].weather).toEqual(newWeather);
     expect(nextState[0].error).toBeUndefined();
   });
+});
 
-  it('sets status to error, saves error message, and preserves previous weather on FETCH_FAILED', () => {
+describe('locationsReducer: FETCH_FAILED', () => {
+  it('sets error status and preserves previous weather', () => {
     const initialState: SavedLocation[] = [
       {
         ...warsawLocation,
@@ -114,7 +122,9 @@ describe('locationsReducer', () => {
     expect(nextState[0].error).toBe('Failed to fetch weather');
     expect(nextState[0].weather).toEqual(initialState[0].weather);
   });
+});
 
+describe('locationsReducer: targeted updates and immutability', () => {
   it('updates only the matching location and leaves others untouched', () => {
     const initialState: SavedLocation[] = [warsawLocation, londonLocation];
 

@@ -224,3 +224,19 @@
 - **Decision & justification:** Chose B because it is simpler to implement and provides a straightforward recovery mechanism.
 - **Concepts explained:** Error Boundary fallback UI, page reload, error recovery.
 - **TODO:** Implement class Error Boundary, error logging and error-trigger test.
+
+## 2026-12-15 — Minimal light dashboard design
+
+- **Did:** Selected a simple light design for the weather dashboard.
+- **Options considered:** A — light minimalism; B — dark minimalism.
+- **Decision & justification:** Chose A because it is clean, readable and requires no unnecessary visual complexity.
+- **Concepts explained:** CSS layout, spacing, cards, responsive design.
+- **TODO:** Apply basic styling, remove AI assistant instructions from the page and preserve all existing functionality.
+
+## 2026-12-15 — App responsibilities refactoring
+
+- **Did:** Selected to split App responsibilities into custom hooks and UI components.
+- **Options considered:** A — proper refactoring; B — ESLint suppression.
+- **Decision & justification:** Chose A to improve code organization, maintainability and testability.
+- **Concepts explained:** Custom hooks, component composition, separation of concerns.
+- **TODO:** Extract saved locations logic, weather search logic and UI components.
